@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Block & Cookied",
+  "version": "1.0.0",
+  "description": "Right-click to pick and remove page elements, or wipe all cookies for the current site.",
+  "permissions": ["contextMenus", "cookies", "scripting", "activeTab", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["apply.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
